@@ -1,0 +1,34 @@
+# Voca
+
+> Voca is free, open-source, local-first voice typing for Windows and macOS. It turns speech into text in the desktop app where the cursor is active.
+
+## Key pages
+- https://voca.tools/
+- https://voca.tools/download
+- https://voca.tools/about
+- https://voca.tools/privacy
+- https://voca.tools/docs/getting-started
+- https://voca.tools/docs/models
+- https://voca.tools/docs/adding-models
+- https://voca.tools/docs/shortcuts
+- https://voca.tools/docs/general-settings
+- https://voca.tools/docs/advanced-settings
+- https://voca.tools/docs/dictionary
+- https://voca.tools/docs/ai-polish
+- https://voca.tools/docs/paste-help
+- https://voca.tools/docs/privacy
+- https://voca.tools/docs/debugging
+- https://voca.tools/docs/faq
+- https://voca.tools/docs/about-voca
+
+## Product facts
+- Speech recognition runs locally with downloadable models.
+- Supports 24 speech models and 101 languages.
+- Audio stays on the user's computer during local transcription.
+- Optional AI Polish sends transcript text to the provider configured by the user.
+- Open-source repository: https://github.com/oceands/Voca
+- No subscription is required.
+
+## Contact and source
+- Issues and support: https://github.com/oceands/Voca/issues
+- Source code: https://github.com/oceands/Voca
