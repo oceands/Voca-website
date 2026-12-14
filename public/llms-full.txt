@@ -6,7 +6,7 @@
 # 1. Product Overview
 # ---------------------
 Name: Voca
-Version: 1.0.0
+Version: 1.0.1
 License: MIT Open Source (https://github.com/oceands/Voca/blob/main/LICENSE)
 Pricing: $0 forever (no subscription, no trial countdown, no word limit, no account required)
 Website: https://voca.tools/
@@ -24,22 +24,22 @@ Key architectural properties:
 - Local SQLite dictation history and WPM/streak analytics stored on disk.
 - Optional Bring-Your-Own-Key (BYO) AI Polish disabled by default; local dictation works fully offline once model weights are downloaded.
 # ---------------------
-# 2. Platforms & Installers (v1.0.0)
+# 2. Platforms & Installers (v1.0.1)
 # ---------------------
 Download Page: https://voca.tools/download
 Direct Release Base URL: https://github.com/oceands/Voca/releases/latest/download
 
 Windows 10 / 11 builds:
-- Windows x64 — NSIS installer (.exe): Voca_1.0.0_x64-setup.exe
-- Windows x64 — MSI installer (.msi): Voca_1.0.0_x64_en-US.msi
-- Windows ARM64 — NSIS installer (.exe): Voca_1.0.0_arm64-setup.exe
-- Windows ARM64 — MSI installer (.msi): Voca_1.0.0_arm64_en-US.msi
+- Windows x64 — NSIS installer (.exe): Voca_1.0.1_x64-setup.exe
+- Windows x64 — MSI installer (.msi): Voca_1.0.1_x64_en-US.msi
+- Windows ARM64 — NSIS installer (.exe): Voca_1.0.1_arm64-setup.exe
+- Windows ARM64 — MSI installer (.msi): Voca_1.0.1_arm64_en-US.msi
 
 macOS 13+ builds:
-- macOS Apple Silicon — disk image (.dmg): Voca_1.0.0_aarch64.dmg
-- macOS Apple Silicon — app bundle (.app.tar.gz): Voca_1.0.0_aarch64.app.tar.gz
-- macOS Intel — disk image (.dmg): Voca_1.0.0_x64.dmg
-- macOS Intel — app bundle (.app.tar.gz): Voca_1.0.0_x64.app.tar.gz
+- macOS Apple Silicon — disk image (.dmg): Voca_1.0.1_aarch64.dmg
+- macOS Apple Silicon — app bundle (.app.tar.gz): Voca_1.0.1_aarch64.app.tar.gz
+- macOS Intel — disk image (.dmg): Voca_1.0.1_x64.dmg
+- macOS Intel — app bundle (.app.tar.gz): Voca_1.0.1_x64.app.tar.gz
 
 macOS permissions required on first launch:
 - Microphone access (to capture speech audio locally)

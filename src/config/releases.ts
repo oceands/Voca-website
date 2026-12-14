@@ -1,6 +1,6 @@
 export type TargetOS = 'windows' | 'macos';
 
-export const VOCA_VERSION = '1.0.0';
+export const VOCA_VERSION = '1.0.1';
 export const GITHUB_REPO_URL = 'https://github.com/oceands/Voca';
 export const RELEASES_PAGE_URL = 'https://github.com/oceands/Voca/releases/latest';
 export const RELEASES_DOWNLOAD_URL = 'https://github.com/oceands/Voca/releases/latest/download';
