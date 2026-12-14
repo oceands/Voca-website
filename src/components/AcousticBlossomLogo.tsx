@@ -5,6 +5,8 @@ interface AcousticBlossomLogoProps {
   size?: number;
   animated?: boolean;
   showWordmark?: boolean;
+  variant?: 'light' | 'dark';
+  framed?: boolean;
   className?: string;
 }
 
@@ -12,11 +14,14 @@ export const AcousticBlossomLogo: React.FC<AcousticBlossomLogoProps> = ({
   size = 34,
   animated = true,
   showWordmark = false,
+  variant = 'light',
+  framed = false,
   className = '',
 }) => {
   const reducedMotion = useReducedMotion();
   const shouldAnimate = animated && !reducedMotion;
   const uid = useId().replace(/:/g, '');
+  const isLight = variant === 'light';
 
   const bgId = `voca-squircle-bg-${uid}`;
   const rimId = `voca-squircle-rim-${uid}`;
@@ -46,22 +51,26 @@ export const AcousticBlossomLogo: React.FC<AcousticBlossomLogoProps> = ({
         className="shrink-0"
       >
         <defs>
-          <linearGradient id={bgId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#151720" />
-            <stop offset="100%" stopColor="#0B0C0F" />
-          </linearGradient>
-          <linearGradient id={rimId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="rgba(248, 249, 250, 0.16)" />
-            <stop offset="100%" stopColor="rgba(248, 249, 250, 0.04)" />
-          </linearGradient>
+          {framed && (
+            <>
+              <linearGradient id={bgId} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor={isLight ? '#FFFFFF' : '#151720'} />
+                <stop offset="100%" stopColor={isLight ? '#EFF1F5' : '#0B0C0F'} />
+              </linearGradient>
+              <linearGradient id={rimId} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor={isLight ? '#CBD2DE' : 'rgba(248, 249, 250, 0.16)'} />
+                <stop offset="100%" stopColor={isLight ? '#E1E5EC' : 'rgba(248, 249, 250, 0.04)'} />
+              </linearGradient>
+            </>
+          )}
           <linearGradient id={orbId} x1="12%" y1="10%" x2="88%" y2="92%">
-            <stop offset="0%" stopColor="#00F0CE" />
-            <stop offset="56%" stopColor="#00D4B4" />
-            <stop offset="100%" stopColor="#FF4D79" />
+            <stop offset="0%" stopColor={isLight ? '#00C4A7' : '#00F0CE'} />
+            <stop offset="56%" stopColor={isLight ? '#009E88' : '#00D4B4'} />
+            <stop offset="100%" stopColor={isLight ? '#E63963' : '#FF4D79'} />
           </linearGradient>
           <radialGradient id={sheenId} cx="38%" cy="30%" r="65%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.26" />
-            <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity={isLight ? 0.24 : 0.26} />
+            <stop offset="58%" stopColor="#FFFFFF" stopOpacity="0.04" />
             <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </radialGradient>
           <mask id={maskId}>
@@ -82,17 +91,21 @@ export const AcousticBlossomLogo: React.FC<AcousticBlossomLogoProps> = ({
           </mask>
         </defs>
 
-        <rect x="6" y="6" width="116" height="116" rx="28" fill={`url(#${bgId})`} />
-        <rect
-          x="6.5"
-          y="6.5"
-          width="115"
-          height="115"
-          rx="27.5"
-          fill="none"
-          stroke={`url(#${rimId})`}
-          strokeWidth="1"
-        />
+        {framed && (
+          <>
+            <rect x="6" y="6" width="116" height="116" rx="28" fill={`url(#${bgId})`} />
+            <rect
+              x="6.5"
+              y="6.5"
+              width="115"
+              height="115"
+              rx="27.5"
+              fill="none"
+              stroke={`url(#${rimId})`}
+              strokeWidth="1"
+            />
+          </>
+        )}
 
         <g mask={`url(#${maskId})`}>
           <path d={orbD} fill={`url(#${orbId})`}>
@@ -115,7 +128,7 @@ export const AcousticBlossomLogo: React.FC<AcousticBlossomLogoProps> = ({
         <path
           d={blossomD}
           fill="none"
-          stroke="rgba(248, 249, 250, 0.22)"
+          stroke={isLight ? 'rgba(11, 12, 15, 0.14)' : 'rgba(248, 249, 250, 0.22)'}
           strokeWidth="0.9"
         >
           {shouldAnimate && (
@@ -131,7 +144,7 @@ export const AcousticBlossomLogo: React.FC<AcousticBlossomLogoProps> = ({
           )}
         </path>
 
-        <circle cx="64" cy="64" r="5.8" fill="#F8F9FA">
+        <circle cx="64" cy="64" r="5.8" fill={isLight ? '#0B0C0F' : '#F8F9FA'}>
           {shouldAnimate && (
             <animate
               attributeName="r"

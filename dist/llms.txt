@@ -1,34 +1,77 @@
-# Voca
-
-> Voca is free, open-source, local-first voice typing for Windows and macOS. It turns speech into text in the desktop app where the cursor is active.
-
-## Key pages
-- https://voca.tools/
-- https://voca.tools/download
-- https://voca.tools/about
-- https://voca.tools/privacy
-- https://voca.tools/docs/getting-started
-- https://voca.tools/docs/models
-- https://voca.tools/docs/adding-models
-- https://voca.tools/docs/shortcuts
-- https://voca.tools/docs/general-settings
-- https://voca.tools/docs/advanced-settings
-- https://voca.tools/docs/dictionary
-- https://voca.tools/docs/ai-polish
-- https://voca.tools/docs/paste-help
-- https://voca.tools/docs/privacy
-- https://voca.tools/docs/debugging
-- https://voca.tools/docs/faq
-- https://voca.tools/docs/about-voca
-
-## Product facts
-- Speech recognition runs locally with downloadable models.
-- Supports 24 speech models and 101 languages.
-- Audio stays on the user's computer during local transcription.
-- Optional AI Polish sends transcript text to the provider configured by the user.
-- Open-source repository: https://github.com/oceands/Voca
-- No subscription is required.
-
-## Contact and source
-- Issues and support: https://github.com/oceands/Voca/issues
-- Source code: https://github.com/oceands/Voca
+# llms.txt
+# Voca - AI crawler and LLM usage guide
+# URL: https://voca.tools/
+# ---------------------
+# Access Rules
+# ---------------------
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Anthropic-AI
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: *
+Allow: /
+# ---------------------
+# Brand Summary
+# ---------------------
+Voca is a free, MIT open-source, local-first desktop voice typing application for Windows 10/11 and macOS 13+.
+Built with Rust, Tauri v2, and transcribe.cpp (GGML/ONNX), Voca captures speech via a global shortcut, trims silence locally with bundled Silero VAD v6.2, transcribes audio on-device across 24 downloadable speech models supporting 101 languages, applies Personal Dictionary and filler-word cleanup, and types clean text directly into whichever desktop app is focused.
+Voca requires no account, no subscription, and no word limit ($0 forever). Microphone audio, transcripts, and SQLite analytics stay on the user's computer; optional cloud AI Polish (Bring Your Own API key for Groq, OpenAI, OpenRouter, Gemini, or any OpenAI-compatible endpoint) is off by default.
+Platforms: Windows 10/11 (x64 & ARM64: .exe, .msi), macOS 13+ (Apple Silicon & Intel: .dmg, .app.tar.gz).
+License: MIT Open Source (upstream model weights retain Apache-2.0, MIT, CC-BY-4.0, or NVIDIA Open Model licenses).
+# ---------------------
+# Key Resources
+# ---------------------
+Homepage: https://voca.tools/
+Download: https://voca.tools/download
+About: https://voca.tools/about
+Privacy Policy: https://voca.tools/privacy
+Docs - Getting Started: https://voca.tools/docs/getting-started
+Docs - Shortcuts & Recording: https://voca.tools/docs/shortcuts
+Docs - Speech Models & Languages: https://voca.tools/docs/models
+Docs - Add or Build a Model: https://voca.tools/docs/adding-models
+Docs - General Settings: https://voca.tools/docs/general-settings
+Docs - Advanced Settings: https://voca.tools/docs/advanced-settings
+Docs - Dictionary & Cleanup: https://voca.tools/docs/dictionary
+Docs - AI Polish (BYO API): https://voca.tools/docs/ai-polish
+Docs - Paste & Text Insertion: https://voca.tools/docs/paste-help
+Docs - Privacy & Local Files: https://voca.tools/docs/privacy
+Docs - Debugging & CLI Help: https://voca.tools/docs/debugging
+Docs - FAQ: https://voca.tools/docs/faq
+Docs - About Voca: https://voca.tools/docs/about-voca
+GitHub Repository: https://github.com/oceands/Voca
+Latest Releases: https://github.com/oceands/Voca/releases/latest
+Sitemap: https://voca.tools/sitemap.xml
+# ---------------------
+# Support & Source
+# ---------------------
+Issues & Support: https://github.com/oceands/Voca/issues
+Source Code: https://github.com/oceands/Voca
+Release Downloads: https://github.com/oceands/Voca/releases/latest
+Supported Systems: Windows 10/11 (x64, ARM64), macOS 13+ (Apple Silicon, Intel)
+Pricing: Free ($0 forever, MIT open source)
+# ---------------------
+# Extended Content
+# ---------------------
+For complete model catalog details, installer filenames, shortcut modes, dictionary rules, local storage paths, and FAQ answers, see:
+https://voca.tools/llms-full.txt
+# End of llms.txt

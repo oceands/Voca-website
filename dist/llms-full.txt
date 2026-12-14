@@ -1,0 +1,183 @@
+# llms-full.txt
+# Voca - Extended AI crawler and LLM product reference
+# URL: https://voca.tools/
+# Summary file: https://voca.tools/llms.txt
+# ---------------------
+# 1. Product Overview
+# ---------------------
+Name: Voca
+Version: 1.0.0
+License: MIT Open Source (https://github.com/oceands/Voca/blob/main/LICENSE)
+Pricing: $0 forever (no subscription, no trial countdown, no word limit, no account required)
+Website: https://voca.tools/
+Repository: https://github.com/oceands/Voca
+Releases: https://github.com/oceands/Voca/releases/latest
+Issue Tracker: https://github.com/oceands/Voca/issues
+
+What Voca does:
+Voca is a local-first desktop voice typing application for Windows and macOS built with Rust, Tauri v2, and transcribe.cpp (GGML/ONNX). Users press a global keyboard shortcut, speak naturally, and Voca removes silence locally with bundled Silero VAD v6.2, runs speech recognition on-device using any of 24 downloadable models across 101 languages, applies Personal Dictionary and text cleanup rules, and inserts clean text directly into whichever application has focus.
+
+Key architectural properties:
+- Isolated transcription worker process (--voca-worker) so model execution is decoupled from the desktop UI.
+- Native GPU acceleration when available (Vulkan on Windows, Metal on macOS) with automatic CPU fallback.
+- Non-focus-stealing floating status pill (NSPanel on macOS, topmost overlay on Windows) with 9 reactive audio beads and 6 overlay positions.
+- Local SQLite dictation history and WPM/streak analytics stored on disk.
+- Optional Bring-Your-Own-Key (BYO) AI Polish disabled by default; local dictation works fully offline once model weights are downloaded.
+# ---------------------
+# 2. Platforms & Installers (v1.0.0)
+# ---------------------
+Download Page: https://voca.tools/download
+Direct Release Base URL: https://github.com/oceands/Voca/releases/latest/download
+
+Windows 10 / 11 builds:
+- Windows x64 — NSIS installer (.exe): Voca_1.0.0_x64-setup.exe
+- Windows x64 — MSI installer (.msi): Voca_1.0.0_x64_en-US.msi
+- Windows ARM64 — NSIS installer (.exe): Voca_1.0.0_arm64-setup.exe
+- Windows ARM64 — MSI installer (.msi): Voca_1.0.0_arm64_en-US.msi
+
+macOS 13+ builds:
+- macOS Apple Silicon — disk image (.dmg): Voca_1.0.0_aarch64.dmg
+- macOS Apple Silicon — app bundle (.app.tar.gz): Voca_1.0.0_aarch64.app.tar.gz
+- macOS Intel — disk image (.dmg): Voca_1.0.0_x64.dmg
+- macOS Intel — app bundle (.app.tar.gz): Voca_1.0.0_x64.app.tar.gz
+
+macOS permissions required on first launch:
+- Microphone access (to capture speech audio locally)
+- Accessibility access (to listen for global shortcuts and insert text into the active app)
+# ---------------------
+# 3. Speech Models & Languages (24 Models, 101 Languages)
+# ---------------------
+Models Documentation: https://voca.tools/docs/models
+Bundled Voice Activity Detection (VAD): silero-vad-v6.2-F32.gguf (MIT)
+
+Engine Families:
+- Audio-LLM: Strong multilingual recognition and punctuation.
+- TDT / Streaming: Fast recognition, including models that display live partial text while speaking.
+- Whisper GGUF: Broad 101-language coverage and speech-to-English translation options.
+- CTC / Encoder: Compact, rapid models well suited to CPU-only systems.
+
+Voca 0-100 Resonance Score Tiers:
+- 90-100: Studio
+- 78-89: Strong
+- 62-77: Usable
+- Below 62: Limited
+
+Complete 24-Model Catalog:
+1. Qwen3-ASR 0.6B | Engine: Audio-LLM | Size: 811 MB | Languages: 31 | Streaming: No | Translate to EN: No | License: Apache-2.0
+2. Qwen3-ASR 1.7B | Engine: Audio-LLM | Size: 2.0 GB | Languages: 31 | Streaming: No | Translate to EN: No | License: Apache-2.0
+3. Voxtral Mini 4B Realtime | Engine: Audio-LLM | Size: 2.7 GB | Languages: 9 | Streaming: Yes | Translate to EN: No | License: Apache-2.0
+4. Voxtral Mini 3B | Engine: Audio-LLM | Size: 2.8 GB | Languages: 9 | Streaming: No | Translate to EN: Yes | License: Apache-2.0
+5. Cohere Transcribe | Engine: Audio-LLM | Size: 1.5 GB | Languages: 14 | Streaming: No | Translate to EN: No | License: Apache-2.0
+6. Cohere Transcribe Arabic | Engine: Audio-LLM | Size: 1.56 GB | Languages: 2 (Arabic/English) | Streaming: No | Translate to EN: No | License: Apache-2.0
+7. Granite Speech 4.1 2B | Engine: Audio-LLM | Size: 1.5 GB | Languages: 6 | Streaming: No | Translate to EN: Yes | License: Apache-2.0
+8. Moonshine Streaming Tiny | Engine: TDT / Streaming | Size: 48 MB | Languages: 1 | Streaming: Yes | Translate to EN: No | License: MIT
+9. Moonshine Streaming Small | Engine: TDT / Streaming | Size: 189 MB | Languages: 1 | Streaming: Yes | Translate to EN: No | License: MIT
+10. Moonshine Streaming Medium | Engine: TDT / Streaming | Size: 282 MB | Languages: 1 | Streaming: Yes | Translate to EN: No | License: MIT
+11. Parakeet Ultra | Engine: TDT / Streaming | Size: 706 MB | Languages: 25 | Streaming: No | Translate to EN: No | License: CC-BY-4.0
+12. Parakeet TDT 0.6B v3 | Engine: TDT / Streaming | Size: 705 MB | Languages: 25 | Streaming: No | Translate to EN: No | License: CC-BY-4.0
+13. Parakeet TDT 0.6B v2 | Engine: TDT / Streaming | Size: 696 MB | Languages: 1 | Streaming: No | Translate to EN: No | License: CC-BY-4.0
+14. GigaAM v4 E2E-RNN-T | Engine: TDT / Streaming | Size: 243 MB | Languages: 1 (Russian) | Streaming: No | Translate to EN: No | License: MIT
+15. Nemotron 3.5 Streaming 0.6B | Engine: TDT / Streaming | Size: 717 MB | Languages: 28 | Streaming: Yes | Translate to EN: No | License: NVIDIA Open Model
+16. Parakeet Unified English 0.6B | Engine: TDT / Streaming | Size: 698 MB | Languages: 1 | Streaming: Yes | Translate to EN: No | License: CC-BY-4.0
+17. Whisper Large v3 Turbo | Engine: Whisper GGUF | Size: 845 MB | Languages: 101 | Streaming: No | Translate to EN: No | License: MIT
+18. Whisper Large v3 | Engine: Whisper GGUF | Size: 1.1 GB | Languages: 101 | Streaming: No | Translate to EN: Yes | License: Apache-2.0
+19. Whisper Medium | Engine: Whisper GGUF | Size: 793 MB | Languages: 101 | Streaming: No | Translate to EN: Yes | License: Apache-2.0
+20. Whisper Small | Engine: Whisper GGUF | Size: 257 MB | Languages: 101 | Streaming: No | Translate to EN: Yes | License: Apache-2.0
+21. Parakeet TDT-CTC 110M | Engine: CTC / Encoder | Size: 129 MB | Languages: 1 | Streaming: No | Translate to EN: No | License: CC-BY-4.0
+22. Canary 180M Flash | Engine: CTC / Encoder | Size: 208 MB | Languages: 6 | Streaming: No | Translate to EN: Yes | License: CC-BY-4.0
+23. Canary 1B v2 | Engine: CTC / Encoder | Size: 1.1 GB | Languages: 25 | Streaming: No | Translate to EN: Yes | License: CC-BY-4.0
+24. Granite Speech 5.0 470M TurboCTC | Engine: CTC / Encoder | Size: 482 MB | Languages: 1 | Streaming: No | Translate to EN: No | License: Apache-2.0
+# ---------------------
+# 4. Shortcuts, Recording Modes & Text Insertion
+# ---------------------
+Documentation:
+- https://voca.tools/docs/shortcuts
+- https://voca.tools/docs/general-settings
+- https://voca.tools/docs/advanced-settings
+- https://voca.tools/docs/paste-help
+
+Default shortcuts:
+- Windows: Ctrl + Shift + Space
+- macOS: Command + Shift + Space
+- Single modifier keys (such as Right Alt, Option, or Fn) can also be recorded.
+- Cancel shortcut: Esc (discards active recording without inserting text).
+
+Recording styles:
+- Smart (default): Hold to talk and release to finish, or tap once to start and tap again to stop.
+- Hold only: Record only while holding the shortcut; releasing stops and pastes.
+- Toggle only: Tap once to start, tap again to stop and paste.
+
+Text insertion methods:
+- Clipboard Paste + Restore (recommended): Temporarily writes the transcript to clipboard, triggers paste, and restores the prior clipboard contents.
+- Direct Keys: Types characters individually for apps that block clipboard pasting.
+- Windows UIPI behavior: Windows prevents standard-privilege apps from pasting into elevated Administrator windows. Voca saves the transcript to history and keeps it on the clipboard so the user can press Ctrl+V manually.
+
+Overlay Pill Positions:
+- Bottom Center, Top Center, Bottom Right, Bottom Left, Near Cursor, or Hidden.
+# ---------------------
+# 5. Dictionary, Cleanup & Optional AI Polish
+# ---------------------
+Documentation:
+- https://voca.tools/docs/dictionary
+- https://voca.tools/docs/ai-polish
+
+Personal Dictionary:
+- Custom Words: Teaches spelling for proper nouns, acronyms, and technical terms (for example, Silero VAD, Kubernetes) and seeds model vocabulary hints.
+- Misspelling Corrections: Automatically rewrites recurring mishearings longest-phrase-first on whole-word boundaries (for example, "voka" -> "Voca", "inside page" -> "Insights page") with an optional Exact Case toggle.
+- Filler-Word Removal (Advanced -> Experimental): Strips spoken fillers such as "um" and "uh", collapses stutters, and normalizes spacing around punctuation.
+
+Optional AI Polish (Bring Your Own API):
+- Off by default. Nothing is sent externally unless the user enables AI Polish and enters their own API key.
+- Supported presets:
+  - Groq (default model: llama-3.3-70b-versatile)
+  - OpenAI (default model: gpt-4o-mini)
+  - OpenRouter (default model: openai/gpt-4o-mini)
+  - Gemini (default model: gemini-2.5-flash)
+  - Custom Endpoint (any OpenAI-compatible /chat/completions base URL)
+- Prompt presets: Clean & Punctuate, Professional Email, Bullet Points, or Custom Prompt.
+- Dictionary preservation: Custom Dictionary terms are protected from unwanted LLM edits.
+- Automatic local fallback: On network error or timeout, Voca inserts the regular local transcript. API keys are stored in local settings and never written to logs.
+# ---------------------
+# 6. Privacy, Local Storage & Troubleshooting
+# ---------------------
+Privacy Policy: https://voca.tools/privacy
+Storage & Debugging Docs:
+- https://voca.tools/docs/privacy
+- https://voca.tools/docs/debugging
+
+Local App Data Folders:
+- Windows: %APPDATA%\com.voca.desktop\
+- macOS: ~/Library/Application Support/com.voca.desktop/
+
+Contents:
+- settings.json (preferences, shortcuts, Dictionary, model settings)
+- voca.db (local SQLite database for dictation history, WPM, and app analytics)
+- models/ (downloaded model files)
+- recordings/ (saved local audio clips for replay or failed-clip retry)
+- Voca.log (small rotating diagnostic log)
+
+Optional CLI Launch Flags:
+- --debug: Show more diagnostic messages for that run
+- --start-hidden (or --hidden): Open Voca in the system tray / menu bar without showing the main window
+- --no-tray: Hide the tray icon for that run
+- RUST_LOG=debug: Set a more detailed log level for that run
+
+Website Analytics Note (voca.tools):
+The voca.tools marketing website uses cookieless Vercel Web Analytics for aggregate page-view counts and has no ad trackers or accounts. The Voca desktop application collects zero telemetry.
+# ---------------------
+# 7. Frequently Asked Questions
+# ---------------------
+Docs FAQ: https://voca.tools/docs/faq
+
+Q: Is Voca free?
+A: Yes. Voca is free and MIT open source with no subscription or word limit.
+
+Q: Does Voca need internet?
+A: Internet is required to download Voca and model weights. Once a model is downloaded, local speech recognition works completely offline. Optional AI Polish requires internet if enabled.
+
+Q: Does my voice recording leave my computer?
+A: No. Local dictation runs entirely on your computer. Only if you explicitly turn on AI Polish is transcript text sent to the API provider you configure.
+
+Q: Where are settings and history stored?
+A: Inside Voca's local app data folder, accessible directly from About -> Open Data Folder.
+# End of llms-full.txt

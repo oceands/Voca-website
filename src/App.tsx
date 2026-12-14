@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { Footer } from './components/Footer';
 import { LicensesModal } from './components/LicensesModal';
 import { Nav } from './components/Nav';
@@ -38,6 +39,7 @@ export const App: React.FC = () => {
       <main className="flex-1">{route(pathname)}</main>
       <Footer onOpenLicenses={() => setLicensesOpen(true)} />
       <LicensesModal open={licensesOpen} onClose={() => setLicensesOpen(false)} />
+      <Analytics />
     </div>
   );
 };
