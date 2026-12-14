@@ -10,7 +10,7 @@ export const Pill: React.FC<{
 
   return (
     <div
-      className={`inline-flex h-10 items-center gap-3 rounded-full border border-line-strong bg-surface px-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)] ${className}`}
+      className={`inline-flex h-10 items-center gap-3 rounded-full border border-line-strong bg-surface px-4 shadow-[0_12px_32px_rgba(36,45,61,0.14)] ${className}`}
       aria-label={`Dictation pill: ${state}`}
       role="img"
     >

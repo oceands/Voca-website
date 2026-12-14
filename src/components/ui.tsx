@@ -17,7 +17,7 @@ export const Screen: React.FC<{ src: string; alt: string; crop?: boolean; classN
   className = '',
 }) => (
   <div
-    className={`relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_64px_rgba(0,0,0,0.45)] ${
+    className={`relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_24px_64px_rgba(36,45,61,0.12)] ${
       crop ? 'aspect-[16/10]' : ''
     } ${className}`}
   >
@@ -33,7 +33,7 @@ export const Screen: React.FC<{ src: string; alt: string; crop?: boolean; classN
 
 export const Kbd: React.FC<{ children: React.ReactNode; large?: boolean }> = ({ children, large }) => (
   <kbd
-    className={`inline-flex items-center justify-center rounded-lg border border-line-strong bg-raised font-mono text-fg shadow-[inset_0_-2px_0_rgba(0,0,0,0.35)] ${
+    className={`inline-flex items-center justify-center rounded-lg border border-line-strong bg-raised font-mono text-fg shadow-[inset_0_-2px_0_rgba(36,45,61,0.1)] ${
       large ? 'h-14 min-w-14 px-4 text-base' : 'h-6 min-w-6 px-1.5 text-xs'
     }`}
   >
